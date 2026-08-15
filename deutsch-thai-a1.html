@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="เยอรมัน A1">
+<meta name="theme-color" content="#0E1A20">
+<title>เยอรมัน–ไทย · Start Deutsch 1</title>
+<style>
+:root{
+  --ink:#0E1A20; --ink2:#132630; --card:#17303C; --card2:#1D3B49;
+  --line:#26505F; --fog:#8FAAB5; --bone:#EAF2F3;
+  --sky:#7EBBEC;   /* der */
+  --silk:#E4587E;  /* die */
+  --gold:#E3B15A;  /* das */
+  --jade:#38C39B;  /* richtig */
+  --ember:#FF6F4C; /* falsch */
+  --r:18px;
+  --pad:16px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--ink);
+  color:var(--bone);
+  font-family:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Noto Sans Thai",sans-serif;
+  font-size:17px; line-height:1.6;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+.th{font-family:"Sukhumvit Set","Thonburi","Noto Sans Thai","Leelawadee UI",sans-serif; line-height:1.7}
+.display{font-family:"Futura","Avenir Next",-apple-system,sans-serif; letter-spacing:.01em}
+.eyebrow{font-size:12.5px; letter-spacing:.01em; color:var(--fog); font-weight:600}
+.eyebrow.lat{font-size:11px; letter-spacing:.18em; text-transform:uppercase}
+button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation}
+input,textarea{font-family:inherit; font-size:16px}
+:focus-visible{outline:2px solid var(--jade); outline-offset:3px; border-radius:6px}
+
+#app{max-width:520px; margin:0 auto; min-height:100%; display:flex; flex-direction:column;
+     padding:calc(var(--safe-t) + 8px) var(--pad) calc(var(--safe-b) + 12px)}
+.screen{display:none; flex:1; flex-direction:column}
+.screen.on{display:flex}
+
+/* ---------- Topbar ---------- */
+.top{display:flex; align-items:center; gap:12px; min-height:44px; margin-bottom:10px}
+.top .grow{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--ink2);display:grid;place-items:center;font-size:19px;flex:none}
+.iconbtn:active{background:var(--card)}
+
+/* ---------- Home ---------- */
+.hero{position:relative; padding:22px 20px 20px; border-radius:26px; background:
+   radial-gradient(120% 100% at 100% 0%, #1E4354 0%, #14262F 60%, #12222B 100%);
+   border:1px solid var(--line); overflow:hidden; margin-bottom:16px}
+.hero .ghost{position:absolute; right:-14px; top:-30px; font-size:150px; opacity:.10; color:var(--jade);
+   font-family:"Sukhumvit Set","Thonburi",sans-serif; pointer-events:none; user-select:none}
+.hero h1{font-size:26px; margin:6px 0 2px; font-weight:600; letter-spacing:.005em}
+.hero p{margin:0; color:var(--fog); font-size:14px}
+.stats{display:flex; gap:10px; margin-top:18px}
+.stat{flex:1; background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:14px; padding:10px 12px}
+.stat b{display:block; font-size:21px; font-weight:600; font-family:"Futura","Avenir Next",sans-serif}
+.stat span{font-size:12px; color:var(--fog); line-height:1.35}
+
+.ring{--p:0; width:56px;height:56px;border-radius:50%; flex:none;
+  background:conic-gradient(var(--jade) calc(var(--p)*1%), rgba(255,255,255,.10) 0);
+  display:grid; place-items:center; position:relative}
+.ring::after{content:""; position:absolute; inset:5px; border-radius:50%; background:var(--ink2)}
+.ring i{position:relative; z-index:1; font-style:normal; font-size:13px; font-weight:600}
+
+.goalrow{display:flex; align-items:center; gap:14px; background:var(--ink2); border:1px solid var(--line);
+  border-radius:var(--r); padding:12px 14px; margin-bottom:16px}
+.goalrow .t{flex:1}
+.goalrow .t b{display:block; font-size:15px; font-weight:600}
+.goalrow .t span{font-size:13px; color:var(--fog)}
+
+.cta{display:block; width:100%; background:var(--jade); color:#06231A; font-weight:700; font-size:18px;
+  padding:17px; border-radius:var(--r); text-align:center; margin-bottom:18px; letter-spacing:.01em}
+.cta:active{transform:scale(.985)}
+.cta.sub{background:var(--card); color:var(--bone); font-weight:600; font-size:16px; border:1px solid var(--line)}
+
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.mode{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; text-align:left;
+  display:flex; flex-direction:column; gap:2px; min-height:96px; justify-content:flex-end}
+.mode:active{background:var(--card2)}
+.mode .ic{font-size:22px; margin-bottom:auto}
+.mode b{font-weight:600; font-size:15px}
+.mode span{font-size:12.5px; color:var(--fog); line-height:1.45}
+
+h2.sec{font-size:14px; letter-spacing:.01em; color:var(--fog); font-weight:600;
+  margin:26px 0 10px; display:flex; align-items:center; gap:10px}
+h2.sec::after{content:""; flex:1; height:1px; background:var(--line)}
+
+/* ---------- Topic list ---------- */
+.topic{display:flex; align-items:center; gap:13px; padding:13px 14px; background:var(--ink2);
+  border:1px solid var(--line); border-radius:15px; margin-bottom:8px; width:100%; text-align:left}
+.topic.sel{border-color:var(--jade); background:#16333A}
+.topic .num{font-family:"Futura","Avenir Next",sans-serif; font-size:12px; color:var(--fog); width:22px; flex:none; letter-spacing:.06em}
+.topic .tt{flex:1; min-width:0}
+.topic .tt b{display:block; font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.topic .tt span{font-size:12.5px; color:var(--fog)}
+.bar{height:4px; background:rgba(255,255,255,.09); border-radius:3px; margin-top:6px; overflow:hidden}
+.bar i{display:block; height:100%; background:var(--jade); border-radius:3px}
+.check{width:24px;height:24px;border-radius:8px; border:1.5px solid var(--line); flex:none; display:grid; place-items:center; font-size:13px; color:var(--ink)}
+.topic.sel .check{background:var(--jade); border-color:var(--jade)}
+
+/* ---------- Session ---------- */
+.prog{height:5px; background:rgba(255,255,255,.09); border-radius:3px; overflow:hidden; flex:1}
+.prog i{display:block; height:100%; background:var(--jade); transition:width .35s ease}
+.count{font-size:13px; color:var(--fog); font-variant-numeric:tabular-nums; min-width:44px; text-align:right}
+
+.stage{flex:1; display:flex; flex-direction:column; justify-content:center; gap:18px; padding:8px 0 4px}
+.prompt{text-align:center; padding:26px 18px; background:var(--card); border:1px solid var(--line);
+  border-radius:24px; position:relative}
+.prompt .lab{position:absolute; top:12px; left:0; right:0; text-align:center}
+.prompt .word{font-size:32px; font-weight:600; margin-top:14px; word-break:break-word}
+.prompt .word.th{font-size:34px}
+.prompt .sub{color:var(--fog); font-size:14px; margin-top:6px}
+.artchip{display:inline-block; font-size:13px; font-weight:700; padding:2px 9px; border-radius:20px;
+  vertical-align:middle; margin-right:8px; color:#0C1C22; letter-spacing:.02em}
+.a-der{background:var(--sky)} .a-die{background:var(--silk)} .a-das{background:var(--gold)}
+
+.opts{display:flex; flex-direction:column; gap:9px}
+.opt{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:15px 16px; text-align:left;
+  font-size:17px; display:flex; align-items:center; gap:12px; transition:background .12s, border-color .12s}
+.opt .k{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.07); display:grid;place-items:center;
+  font-size:12px; color:var(--fog); flex:none; font-family:"Futura",sans-serif}
+.opt:active{background:var(--card2)}
+.opt.right{border-color:var(--jade); background:#12362E}
+.opt.wrong{border-color:var(--ember); background:#3A1D17}
+.opt.dim{opacity:.45}
+
+.tick{position:fixed; left:0; right:0; bottom:0; padding:14px var(--pad) calc(var(--safe-b) + 14px);
+  background:linear-gradient(180deg, rgba(14,26,32,0) 0%, var(--ink) 26%); }
+.tickin{max-width:520px; margin:0 auto; display:flex; gap:10px; align-items:center}
+.fb{flex:1; font-size:14px; line-height:1.35}
+.fb b{display:block; font-size:15px}
+.fb.ok b{color:var(--jade)} .fb.no b{color:var(--ember)}
+.next{background:var(--bone); color:#0E1A20; font-weight:700; padding:15px 26px; border-radius:14px; flex:none}
+
+.answerbox{display:flex; gap:9px}
+.answerbox input{flex:1; background:var(--card); border:1px solid var(--line); color:var(--bone);
+  border-radius:15px; padding:15px 16px; font-size:18px; outline:none}
+.answerbox input:focus{border-color:var(--jade)}
+.answerbox button{background:var(--jade); color:#06231A; font-weight:700; padding:0 20px; border-radius:15px}
+
+/* Flashcard */
+.flipwrap{perspective:1200px; min-height:270px; display:flex}
+.flip{position:relative; width:100%; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.4,.2,.2,1)}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:var(--card); border:1px solid var(--line); border-radius:24px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:24px; gap:8px}
+.face.back{transform:rotateY(180deg); background:var(--card2)}
+.face .big{font-size:31px; font-weight:600}
+.face .big.th{font-size:34px}
+.face .rom{color:var(--fog); font-size:15px; letter-spacing:.02em}
+.face .plural{color:var(--fog); font-size:14px}
+.hintflip{text-align:center; color:var(--fog); font-size:13px}
+.twobtn{display:flex; gap:10px}
+.twobtn button{flex:1; padding:16px; border-radius:15px; font-weight:700; font-size:16px}
+.again{background:#3A1D17; color:var(--ember); border:1px solid #6A3225}
+.got{background:#12362E; color:var(--jade); border:1px solid #1F6F5B}
+
+/* Pairs */
+.pairs{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pill{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 10px; font-size:15px;
+  text-align:center; min-height:58px; display:grid; place-items:center; line-height:1.25}
+.pill.pick{border-color:var(--jade); background:#12362E}
+.pill.gone{opacity:.18; pointer-events:none}
+.pill.bad{border-color:var(--ember)}
+
+/* Leitner */
+.boxes{display:flex; gap:3px; justify-content:center; margin-top:12px}
+.boxes i{width:14px;height:5px;border-radius:2px;background:rgba(255,255,255,.13)}
+.boxes i.f{background:var(--jade)}
+
+/* Result */
+.big-score{text-align:center; padding:30px 0 6px}
+.big-score .n{font-size:64px; font-weight:600; font-family:"Futura","Avenir Next",sans-serif; line-height:1}
+.big-score .l{color:var(--fog); font-size:14px; margin-top:6px}
+.rowlist{margin:14px 0}
+.rowitem{display:flex; gap:12px; align-items:center; padding:11px 13px; background:var(--ink2);
+  border:1px solid var(--line); border-radius:13px; margin-bottom:7px}
+.rowitem .l{flex:1; min-width:0}
+.rowitem .l b{display:block; font-weight:600; font-size:15px}
+.rowitem .l span{color:var(--fog); font-size:14px}
+.spk{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.07); display:grid;place-items:center; flex:none}
+
+/* Settings */
+.set{display:flex; align-items:center; gap:12px; padding:14px; background:var(--ink2); border:1px solid var(--line);
+  border-radius:15px; margin-bottom:8px}
+.set .l{flex:1}
+.set .l b{display:block; font-weight:600; font-size:15px}
+.set .l span{font-size:12.5px; color:var(--fog); line-height:1.3; display:block}
+.sw{width:52px;height:31px;border-radius:20px;background:rgba(255,255,255,.14); position:relative; flex:none; transition:background .2s}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:25px;height:25px;border-radius:50%;background:#fff; transition:transform .2s}
+.sw.on{background:var(--jade)} .sw.on::after{transform:translateX(21px)}
+.seg{display:flex; background:rgba(255,255,255,.07); border-radius:11px; padding:3px; flex:none}
+.seg button{padding:7px 11px; border-radius:9px; font-size:13px; font-weight:600; color:var(--fog)}
+.seg button.on{background:var(--jade); color:#06231A}
+textarea{width:100%; height:110px; background:var(--ink2); border:1px solid var(--line); color:var(--bone);
+  border-radius:13px; padding:11px; font-size:12px; font-family:ui-monospace,Menlo,monospace}
+.tiny{font-size:12.5px; color:var(--fog); line-height:1.5}
+.danger{color:var(--ember)}
+
+.empty{text-align:center; color:var(--fog); padding:40px 20px; font-size:15px}
+.pad-bottom{height:96px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important; animation:none !important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ============ HOME ============ -->
+<section id="s-home" class="screen on">
+  <div class="hero">
+    <div class="ghost th">ก</div>
+    <div class="eyebrow lat">Start Deutsch 1 · A1</div>
+    <h1 class="th">เยอรมัน – ไทย</h1>
+    <p class="th">คำศัพท์ 576 คำ สำหรับสอบระดับ A1</p>
+    <div class="stats">
+      <div class="stat"><b id="h-streak">0</b><span class="th">วันต่อเนื่อง</span></div>
+      <div class="stat"><b id="h-known">0</b><span class="th">จำได้แล้ว</span></div>
+      <div class="stat"><b id="h-due">0</b><span class="th">ต้องทบทวน</span></div>
+    </div>
+  </div>
+
+  <div class="goalrow">
+    <div class="ring" id="h-ring"><i id="h-ringtxt">0/20</i></div>
+    <div class="t th"><b>เป้าหมายวันนี้</b><span id="h-goaltxt">เหลืออีก 20 ข้อ</span></div>
+  </div>
+
+  <button class="cta th" id="btn-continue">เรียนต่อ</button>
+
+  <h2 class="sec th">โหมดการเรียน</h2>
+  <div class="grid">
+    <button class="mode th" data-mode="flash"><span class="ic">🃏</span><b>บัตรคำ</b><span>พลิกบัตรแล้วประเมินตัวเอง</span></button>
+    <button class="mode th" data-mode="mc"><span class="ic">◉</span><b>เลือกคำตอบ</b><span>สี่ตัวเลือก ถูกหนึ่งข้อ</span></button>
+    <button class="mode th" data-mode="type"><span class="ic">⌨︎</span><b>พิมพ์คำ</b><span>เขียนคำภาษาเยอรมัน</span></button>
+    <button class="mode th" data-mode="listen"><span class="ic">🔊</span><b>ฟังเสียง</b><span>ฟังคำแล้วเลือกความหมาย</span></button>
+    <button class="mode th" data-mode="pairs"><span class="ic">⇄</span><b>จับคู่</b><span>จับคู่คำให้ตรงกัน</span></button>
+    <button class="mode th" data-mode="exam"><span class="ic">★</span><b>รวมทุกโหมด</b><span>สลับแบบฝึกเหมือนสอบจริง</span></button>
+  </div>
+
+  <h2 class="sec th">หมวดคำศัพท์</h2>
+  <button class="cta sub th" id="btn-topics">เลือกหมวดคำศัพท์</button>
+  <div class="tiny" id="h-topicinfo" style="text-align:center;margin-top:-8px"></div>
+
+  <h2 class="sec th">อื่น ๆ</h2>
+  <button class="topic" id="btn-list"><span class="num">▤</span><div class="tt th"><b>รายการคำศัพท์</b><span>ดูคำทั้งหมดและฟังเสียง</span></div></button>
+  <button class="topic" id="btn-settings"><span class="num">⚙</span><div class="tt th"><b>ตั้งค่า</b><span>ทิศทางคำถาม เสียง เป้าหมาย สำรองข้อมูล</span></div></button>
+  <div class="pad-bottom"></div>
+</section>
+
+<!-- ============ TOPICS ============ -->
+<section id="s-topics" class="screen">
+  <div class="top">
+    <button class="iconbtn" data-back>‹</button>
+    <div class="grow th"><b>หมวดคำศัพท์</b><div class="tiny" id="t-count"></div></div>
+    <button class="iconbtn" id="t-all">⇄</button>
+  </div>
+  <div id="t-list"></div>
+  <div class="pad-bottom"></div>
+  <div class="tick"><div class="tickin"><button class="cta th" style="margin:0" id="t-done">ตกลง</button></div></div>
+</section>
+
+<!-- ============ SESSION ============ -->
+<section id="s-session" class="screen">
+  <div class="top">
+    <button class="iconbtn" id="q-quit">✕</button>
+    <div class="prog"><i id="q-bar"></i></div>
+    <div class="count" id="q-count">0/0</div>
+  </div>
+  <div class="stage" id="q-stage"></div>
+  <div class="pad-bottom"></div>
+  <div class="tick" id="q-tick" style="display:none"><div class="tickin" id="q-tickin"></div></div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="s-result" class="screen">
+  <div class="top"><button class="iconbtn" data-home>‹</button><div class="grow th"><b>จบรอบแล้ว</b></div></div>
+  <div class="big-score">
+    <div class="n" id="r-pct">0%</div>
+    <div class="l" id="r-sub">0 von 0 richtig</div>
+  </div>
+  <div id="r-xp" class="tiny" style="text-align:center"></div>
+  <h2 class="sec th" id="r-head" style="display:none">ทบทวนคำที่ตอบผิด</h2>
+  <div class="rowlist" id="r-list"></div>
+  <div class="pad-bottom"></div>
+  <div class="tick"><div class="tickin">
+    <button class="cta sub th" style="margin:0" id="r-again">เล่นอีกรอบ</button>
+    <button class="cta th" style="margin:0" data-home>เสร็จสิ้น</button>
+  </div></div>
+</section>
+
+<!-- ============ LISTE ============ -->
+<section id="s-list" class="screen">
+  <div class="top">
+    <button class="iconbtn" data-back>‹</button>
+    <div class="grow th"><b>รายการคำศัพท์</b><div class="tiny" id="l-count"></div></div>
+  </div>
+  <input id="l-search" placeholder="ค้นหา …" style="width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--bone);border-radius:14px;padding:13px 15px;outline:none;margin-bottom:12px">
+  <div id="l-body"></div>
+  <div class="pad-bottom"></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="s-settings" class="screen">
+  <div class="top"><button class="iconbtn" data-back>‹</button><div class="grow th"><b>ตั้งค่า</b></div></div>
+
+  <div class="set"><div class="l th"><b>ทิศทางการถาม</b><span>คำถามจะแสดงเป็นภาษาอะไร</span></div>
+    <div class="seg" id="set-dir">
+      <button data-v="de">DE→TH</button><button data-v="th">TH→DE</button><button class="th" data-v="mix">สลับ</button>
+    </div></div>
+
+  <div class="set"><div class="l th"><b>แสดงคำอ่านโรมัน</b><span>ตัวสะกดโรมันใต้คำไทย</span></div>
+    <div class="sw" id="set-rom"></div></div>
+
+  <div class="set"><div class="l th"><b>อ่านออกเสียง</b><span>ให้เครื่องอ่านคำภาษาเยอรมันให้ฟัง</span></div>
+    <div class="sw" id="set-tts"></div></div>
+
+  <div class="set"><div class="l th"><b>จำนวนข้อต่อรอบ</b><span>รอบสั้น ๆ ช่วยให้จำได้ดีกว่า</span></div>
+    <div class="seg" id="set-len"><button data-v="8">8</button><button data-v="12">12</button><button data-v="20">20</button></div></div>
+
+  <div class="set"><div class="l th"><b>เป้าหมายต่อวัน</b><span>จำนวนข้อที่ตอบต่อวัน</span></div>
+    <div class="seg" id="set-goal"><button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div></div>
+
+  <h2 class="sec th">สำรองความคืบหน้า</h2>
+  <p class="tiny th">ระบบบันทึกความคืบหน้าให้อัตโนมัติ หากต้องการย้ายไปเครื่องอื่น ให้กดคัดลอกข้อความด้านล่าง แล้วนำไปวางในเครื่องนั้นแล้วกดนำเข้า</p>
+  <textarea id="set-data" spellcheck="false"></textarea>
+  <div class="grid" style="margin-top:8px">
+    <button class="cta sub th" style="margin:0" id="set-copy">คัดลอก</button>
+    <button class="cta sub th" style="margin:0" id="set-paste">นำเข้า</button>
+  </div>
+  <button class="cta sub danger th" style="margin-top:8px" id="set-reset">ล้างความคืบหน้า</button>
+  <p class="tiny th" id="set-store" style="margin-top:14px"></p>
+  <div class="pad-bottom"></div>
+</section>
+
+</div>
+
+<script>
+/* =======================================================================
+   1. WORTSCHATZ  —  Start Deutsch 1, Wortfelder 1–17
+   Format pro Zeile:  deutsch | plural | ไทย | umschrift
+   ======================================================================= */
+const RAW = [
+["01","Zahlen","ตัวเลข",`
+die Zahl|die Zahlen|ตัวเลข|tua lek
+eins||หนึ่ง|nueng
+zwei||สอง|song
+drei||สาม|sam
+vier||สี่|si
+fünf||ห้า|ha
+sechs||หก|hok
+sieben||เจ็ด|chet
+acht||แปด|paet
+neun||เก้า|kao
+zehn||สิบ|sip
+elf||สิบเอ็ด|sip et
+zwölf||สิบสอง|sip song
+dreizehn||สิบสาม|sip sam
+vierzehn||สิบสี่|sip si
+fünfzehn||สิบห้า|sip ha
+sechzehn||สิบหก|sip hok
+siebzehn||สิบเจ็ด|sip chet
+achtzehn||สิบแปด|sip paet
+neunzehn||สิบเก้า|sip kao
+zwanzig||ยี่สิบ|yi sip
+einundzwanzig||ยี่สิบเอ็ด|yi sip et
+zweiundzwanzig||ยี่สิบสอง|yi sip song
+dreißig||สามสิบ|sam sip
+vierzig||สี่สิบ|si sip
+fünfzig||ห้าสิบ|ha sip
+sechzig||หกสิบ|hok sip
+siebzig||เจ็ดสิบ|chet sip
+achtzig||แปดสิบ|paet sip
+neunzig||เก้าสิบ|kao sip
+hundert||หนึ่งร้อย|nueng roi
+zweihundert||สองร้อย|song roi
+tausend||หนึ่งพัน|nueng phan
+eine Million|zwei Millionen|หนึ่งล้าน|nueng lan
+der erste||ที่หนึ่ง|thi nueng
+der zweite||ที่สอง|thi song
+der dritte||ที่สาม|thi sam
+der vierte||ที่สี่|thi si
+der zwanzigste||ที่ยี่สิบ|thi yi sip
+`],
+["02","Datum & Uhrzeit","วันที่และเวลา",`
+das Datum||วันที่|wan thi
+ein halb||ครึ่ง|khrueng
+eine halbe Stunde||ครึ่งชั่วโมง|khrueng chua mong
+ein Viertel||หนึ่งในสี่|nueng nai si
+die Uhr|die Uhren|นาฬิกา|nalika
+die Minute|die Minuten|นาที|nathi
+die Stunde|die Stunden|ชั่วโมง|chua mong
+Wie spät ist es?||กี่โมงแล้ว|ki mong laeo
+Wie viel Uhr ist es?||ตอนนี้กี่โมง|ton ni ki mong
+Es ist ein Uhr.||ตอนนี้ตีหนึ่ง / บ่ายโมง|ton ni bai mong
+halb zwei||หนึ่งโมงครึ่ง|nueng mong khrueng
+Viertel nach drei||สามโมงสิบห้านาที|sam mong sip ha nathi
+Viertel vor drei||อีกสิบห้านาทีสามโมง|ik sip ha nathi sam mong
+kurz vor vier||ใกล้จะสี่โมง|klai cha si mong
+genau vier Uhr||สี่โมงตรง|si mong trong
+um drei Uhr||ตอนสามโมง|ton sam mong
+von zwei bis drei Uhr||ตั้งแต่สองถึงสามโมง|tang tae song thueng sam mong
+ab drei Uhr||ตั้งแต่สามโมงเป็นต้นไป|tang tae sam mong pen ton pai
+anfangen||เริ่ม|roem
+der Anfang||การเริ่มต้น|kan roem ton
+aufhören||หยุด, เลิก|yut, loek
+das Ende||ตอนจบ, สิ้นสุด|ton chop
+dauern||ใช้เวลา|chai wela
+seit||ตั้งแต่|tang tae
+immer||เสมอ, ตลอด|samoe
+oft||บ่อย ๆ|boi boi
+nie||ไม่เคย|mai khoei
+pünktlich||ตรงเวลา|trong wela
+Wann treffen wir uns?||เราจะเจอกันเมื่อไร|rao cha choe kan muea rai
+`],
+["03","Tage, Monate, Zeit","วัน เดือน ฤดู",`
+der Tag|die Tage|วัน|wan
+die Woche|die Wochen|สัปดาห์|sapda
+der Montag||วันจันทร์|wan chan
+der Dienstag||วันอังคาร|wan angkhan
+der Mittwoch||วันพุธ|wan phut
+der Donnerstag||วันพฤหัสบดี|wan pharuehat
+der Freitag||วันศุกร์|wan suk
+der Samstag||วันเสาร์|wan sao
+der Sonntag||วันอาทิตย์|wan athit
+das Wochenende||สุดสัปดาห์|sut sapda
+der Feiertag|die Feiertage|วันหยุดราชการ|wan yut ratchakan
+das Jahr|die Jahre|ปี|pi
+der Monat|die Monate|เดือน|duean
+der Januar||มกราคม|mokkarakhom
+der Februar||กุมภาพันธ์|kumphaphan
+der März||มีนาคม|minakhom
+der April||เมษายน|mesayon
+der Mai||พฤษภาคม|phruetsaphakhom
+der Juni||มิถุนายน|mithunayon
+der Juli||กรกฎาคม|karakadakhom
+der August||สิงหาคม|singhakhom
+der September||กันยายน|kanyayon
+der Oktober||ตุลาคม|tulakhom
+der November||พฤศจิกายน|phruetsachikayon
+der Dezember||ธันวาคม|thanwakhom
+die Jahreszeit|die Jahreszeiten|ฤดู|ruedu
+der Frühling||ฤดูใบไม้ผลิ|ruedu bai mai phli
+der Sommer||ฤดูร้อน|ruedu ron
+der Herbst||ฤดูใบไม้ร่วง|ruedu bai mai ruang
+der Winter||ฤดูหนาว|ruedu nao
+der Morgen||ตอนเช้า|ton chao
+der Vormittag||ช่วงสาย ก่อนเที่ยง|chuang sai
+der Mittag||ตอนเที่ยง|ton thiang
+der Nachmittag||ตอนบ่าย|ton bai
+der Abend||ตอนเย็น|ton yen
+die Nacht|die Nächte|กลางคืน|klang khuen
+heute||วันนี้|wan ni
+gestern||เมื่อวาน|muea wan
+morgen||พรุ่งนี้|phrung ni
+`],
+["04","Fragewörter","คำถาม",`
+wer||ใคร|khrai
+was||อะไร|arai
+wie||อย่างไร|yang rai
+wie viel||เท่าไร|thao rai
+wie viele||กี่ (จำนวน)|ki
+wo||ที่ไหน|thi nai
+wohin||ไปที่ไหน|pai thi nai
+woher||มาจากไหน|ma chak nai
+welcher||อันไหน, คนไหน|an nai
+wann||เมื่อไร|muea rai
+warum||ทำไม|tham mai
+`],
+["05","Kontakte","การทักทาย",`
+Guten Morgen||อรุณสวัสดิ์|arun sawat
+Guten Tag||สวัสดี|sawatdi
+Guten Abend||สวัสดีตอนเย็น|sawatdi ton yen
+Gute Nacht||ราตรีสวัสดิ์|ratri sawat
+Hallo||หวัดดี|watdi
+der Name|die Namen|ชื่อ|chue
+heißen||ชื่อว่า|chue wa
+Wie geht es Ihnen?||คุณสบายดีไหม|khun sabai di mai
+Wie geht es dir?||เธอสบายดีไหม|thoe sabai di mai
+danke||ขอบคุณ|khop khun
+bitte||กรุณา, ไม่เป็นไร|karuna
+gut||ดี|di
+Entschuldigung||ขอโทษ|kho thot
+ja||ใช่|chai
+nein||ไม่ใช่|mai chai
+Auf Wiedersehen||ลาก่อน|la kon
+Auf Wiederhören||ลาก่อน (ทางโทรศัพท์)|la kon
+Tschüss||บ๊ายบาย|bai bai
+Bis bald||แล้วเจอกันเร็ว ๆ นี้|laeo choe kan reo reo ni
+`],
+["06","Angaben zur Person","ข้อมูลส่วนตัว",`
+der Vorname|die Vornamen|ชื่อต้น|chue ton
+der Nachname|die Nachnamen|นามสกุล|nam sakun
+der Familienname||นามสกุล|nam sakun
+buchstabieren||สะกดคำ|sakot kham
+der Herr|die Herren|คุณ (ผู้ชาย), นาย|nai
+die Frau|die Frauen|ผู้หญิง, คุณ (ผู้หญิง)|phu ying
+der Mann|die Männer|ผู้ชาย|phu chai
+männlich||เพศชาย|phet chai
+weiblich||เพศหญิง|phet ying
+die Dame|die Damen|สุภาพสตรี|suphap satri
+der Junge|die Jungen|เด็กผู้ชาย|dek phu chai
+das Mädchen|die Mädchen|เด็กผู้หญิง|dek phu ying
+die Adresse|die Adressen|ที่อยู่|thi yu
+der Wohnort|die Wohnorte|ถิ่นที่อยู่|thin thi yu
+wohnen||อาศัยอยู่|asai yu
+leben||มีชีวิตอยู่|mi chiwit yu
+die Straße|die Straßen|ถนน|thanon
+der Platz|die Plätze|จัตุรัส, ที่นั่ง|chatturat
+die Nummer|die Nummern|หมายเลข, เบอร์|mai lek
+die Hausnummer|die Hausnummern|บ้านเลขที่|ban lek thi
+die Stadt|die Städte|เมือง|mueang
+die Postleitzahl|die Postleitzahlen|รหัสไปรษณีย์|rahat praisani
+das Dorf|die Dörfer|หมู่บ้าน|mu ban
+das Land|die Länder|ประเทศ|prathet
+das Telefon|die Telefone|โทรศัพท์|thorasap
+telefonieren||คุยโทรศัพท์|khui thorasap
+anrufen||โทรหา|thro ha
+die E-Mail|die E-Mails|อีเมล|imeo
+das Geburtsdatum||วันเดือนปีเกิด|wan duean pi koet
+der Geburtstag|die Geburtstage|วันเกิด|wan koet
+geboren||เกิด|koet
+alt||อายุ, แก่|ayu, kae
+die Familie|die Familien|ครอบครัว|khropkhrua
+der Familienstand||สถานภาพสมรส|sathanaphap somrot
+verheiratet||แต่งงานแล้ว|taeng ngan laeo
+ledig||โสด|sot
+heiraten||แต่งงาน|taeng ngan
+die Ehefrau|die Ehefrauen|ภรรยา|phanraya
+der Ehemann|die Ehemänner|สามี|sami
+die Hochzeit|die Hochzeiten|งานแต่งงาน|ngan taeng ngan
+der Vater|die Väter|พ่อ|pho
+die Mutter|die Mütter|แม่|mae
+die Eltern||พ่อแม่|pho mae
+das Kind|die Kinder|เด็ก, ลูก|dek, luk
+das Baby|die Babys|ทารก|tharok
+der Sohn|die Söhne|ลูกชาย|luk chai
+die Tochter|die Töchter|ลูกสาว|luk sao
+der Bruder|die Brüder|พี่ชาย, น้องชาย|phi chai, nong chai
+die Schwester|die Schwestern|พี่สาว, น้องสาว|phi sao, nong sao
+die Geschwister||พี่น้อง|phi nong
+die Großmutter|die Großmütter|ย่า, ยาย|ya, yai
+der Großvater|die Großväter|ปู่, ตา|pu, ta
+die Großeltern||ปู่ย่าตายาย|pu ya ta yai
+die Verwandten||ญาติ|yat
+der Freund|die Freunde|เพื่อน, แฟน|phuean, faen
+die Freundin|die Freundinnen|เพื่อนผู้หญิง, แฟน|phuean phu ying
+der Bekannte|die Bekannten|คนรู้จัก|khon ru chak
+der Erwachsene|die Erwachsenen|ผู้ใหญ่|phu yai
+der Jugendliche|die Jugendlichen|วัยรุ่น|wai run
+der Kindergarten|die Kindergärten|โรงเรียนอนุบาล|rongrian anuban
+der Reisepass|die Reisepässe|หนังสือเดินทาง|nangsue doen thang
+der Ausweis|die Ausweise|บัตรประจำตัว|bat pracham tua
+die Papiere||เอกสาร|ekkasan
+das Formular|die Formulare|แบบฟอร์ม|baep fom
+ausfüllen||กรอก (แบบฟอร์ม)|krok
+die Staatsangehörigkeit||สัญชาติ|sanchat
+der Führerschein|die Führerscheine|ใบขับขี่|bai khap khi
+unterschreiben||เซ็นชื่อ|sen chue
+die Unterschrift|die Unterschriften|ลายเซ็น|lai sen
+ankreuzen||ทำเครื่องหมายกากบาท|tham khrueang mai
+`],
+["07","Wohnen","ที่อยู่อาศัย",`
+die Wohnung|die Wohnungen|ที่พัก, อพาร์ตเมนต์|thi phak
+das Haus|die Häuser|บ้าน|ban
+das Zimmer|die Zimmer|ห้อง|hong
+das Wohnzimmer||ห้องนั่งเล่น|hong nang len
+das Schlafzimmer||ห้องนอน|hong non
+das Kinderzimmer||ห้องเด็ก|hong dek
+die Küche|die Küchen|ห้องครัว|hong khrua
+das Badezimmer||ห้องน้ำ|hong nam
+die Toilette|die Toiletten|ห้องสุขา|hong sukha
+der Raum|die Räume|ห้อง, พื้นที่|phuen thi
+der Quadratmeter||ตารางเมตร|tarang met
+der Stock||ชั้น (ของบ้าน)|chan
+die Miete||ค่าเช่า|kha chao
+der Mieter|die Mieter|ผู้เช่า|phu chao
+der Vermieter|die Vermieter|ผู้ให้เช่า|phu hai chao
+mieten||เช่า|chao
+vermieten||ให้เช่า|hai chao
+umziehen||ย้ายบ้าน|yai ban
+das Apartment|die Apartments|อพาร์ตเมนต์|apatmen
+die Tür|die Türen|ประตู|pratu
+das Fenster|die Fenster|หน้าต่าง|natang
+die Wand|die Wände|ผนัง, กำแพง|phanang
+der Eingang|die Eingänge|ทางเข้า|thang khao
+der Ausgang|die Ausgänge|ทางออก|thang ok
+der Balkon|die Balkons|ระเบียง|rabiang
+der Garten|die Gärten|สวน|suan
+die Garage|die Garagen|โรงรถ|rong rot
+die Möbel||เฟอร์นิเจอร์|foenicho
+der Tisch|die Tische|โต๊ะ|to
+der Stuhl|die Stühle|เก้าอี้|kao i
+der Schrank|die Schränke|ตู้|tu
+das Sofa|die Sofas|โซฟา|sofa
+das Bett|die Betten|เตียง|tiang
+der Herd|die Herde|เตา|tao
+der Kühlschrank|die Kühlschränke|ตู้เย็น|tu yen
+die Dusche|die Duschen|ฝักบัว|fak bua
+duschen||อาบน้ำฝักบัว|ap nam fak bua
+das Bad|die Bäder|ห้องน้ำ, อ่างอาบน้ำ|hong nam
+baden||อาบน้ำ|ap nam
+das Handtuch|die Handtücher|ผ้าเช็ดตัว|pha chet tua
+das Bild|die Bilder|รูปภาพ|rup phap
+der Spiegel|die Spiegel|กระจกเงา|krachok ngao
+das Licht||ไฟ, แสง|fai, saeng
+der Aufzug|die Aufzüge|ลิฟต์|lif
+die Treppe|die Treppen|บันได|bandai
+der Schlüssel|die Schlüssel|กุญแจ|kunchae
+`],
+["08","Reisen & Verkehr","การเดินทาง",`
+geradeaus||ตรงไป|trong pai
+links||ซ้าย|sai
+rechts||ขวา|khwa
+die Ecke|die Ecken|มุม|mum
+das Auto|die Autos|รถยนต์|rot yon
+der Bus|die Busse|รถบัส, รถเมล์|rot me
+das Fahrrad|die Fahrräder|จักรยาน|chakkrayan
+der Zug|die Züge|รถไฟ|rot fai
+die Straßenbahn|die Straßenbahnen|รถราง|rot rang
+die S-Bahn||รถไฟชานเมือง|rot fai chan mueang
+die U-Bahn||รถไฟใต้ดิน|rot fai tai din
+die Linie|die Linien|สาย (รถ)|sai
+das Taxi|die Taxis|แท็กซี่|thaeksi
+das Schiff|die Schiffe|เรือ|ruea
+das Flugzeug|die Flugzeuge|เครื่องบิน|khrueang bin
+fliegen||บิน|bin
+der Flughafen|die Flughäfen|สนามบิน|sanam bin
+der Bahnhof|die Bahnhöfe|สถานีรถไฟ|sathani rot fai
+die Haltestelle|die Haltestellen|ป้ายจอดรถ|pai chot rot
+die Durchsage|die Durchsagen|ประกาศ|prakat
+parken||จอดรถ|chot rot
+halten||หยุด|yut
+verboten||ห้าม|ham
+die Autobahn|die Autobahnen|ทางหลวงพิเศษ|thang luang phiset
+der Unfall|die Unfälle|อุบัติเหตุ|ubatihet
+die Polizei||ตำรวจ|tamruat
+rufen||เรียก|riak
+abfahren||ออกเดินทาง|ok doen thang
+die Abfahrt||เวลาออก, ขาออก|wela ok
+abfliegen||เครื่องออก|khrueang ok
+der Abflug||เที่ยวบินขาออก|thiao bin kha ok
+ankommen||มาถึง|ma thueng
+die Ankunft||การมาถึง|kan ma thueng
+die Fahrt|die Fahrten|การเดินทาง|kan doen thang
+einsteigen||ขึ้นรถ|khuen rot
+aussteigen||ลงรถ|long rot
+umsteigen||เปลี่ยนรถ|plian rot
+die Fahrkarte|die Fahrkarten|ตั๋วโดยสาร|tua doi san
+das Ticket|die Tickets|ตั๋ว|tua
+hin und zurück||ไปกลับ|pai klap
+reservieren||จอง|chong
+erste Klasse||ชั้นหนึ่ง|chan nueng
+das Gepäck||สัมภาระ|samphara
+der Koffer|die Koffer|กระเป๋าเดินทาง|krapao doen thang
+die Tasche|die Taschen|กระเป๋า|krapao
+der Urlaub||วันหยุดพักผ่อน|wan yut phak phon
+die Ferien||วันหยุด, ปิดเทอม|wan yut
+die Reise|die Reisen|การเดินทาง, ทริป|kan doen thang
+reisen||เดินทาง|doen thang
+der Tourist|die Touristen|นักท่องเที่ยว|nak thong thiao
+das Reisebüro|die Reisebüros|บริษัทท่องเที่ยว|borisat thong thiao
+der Reiseführer|die Reiseführer|หนังสือนำเที่ยว, มัคคุเทศก์|makkhuthet
+der Stadtplan|die Stadtpläne|แผนที่เมือง|phaen thi mueang
+die Information|die Informationen|ข้อมูล|kho mun
+der Ausflug|die Ausflüge|การไปเที่ยว|kan pai thiao
+besichtigen||เข้าชม|khao chom
+besuchen||ไปเยี่ยม|pai yiam
+die Sehenswürdigkeit|die Sehenswürdigkeiten|สถานที่ท่องเที่ยว|sathan thi thong thiao
+das Hotel|die Hotels|โรงแรม|rong raem
+die Pension|die Pensionen|เกสต์เฮาส์|ket hao
+die Rezeption||แผนกต้อนรับ|phanaek ton rap
+der Gast|die Gäste|แขก|khaek
+das Einzelzimmer||ห้องเดี่ยว|hong diao
+das Doppelzimmer||ห้องคู่|hong khu
+mit Frühstück||พร้อมอาหารเช้า|phrom ahan chao
+die Halbpension||อาหารวันละสองมื้อ|ahan wan la song mue
+Gute Reise!||เดินทางปลอดภัย|doen thang plotphai
+`],
+["09","Essen & Trinken","อาหารและเครื่องดื่ม",`
+essen||กิน|kin
+trinken||ดื่ม|duem
+kochen||ทำอาหาร|tham ahan
+schmecken||มีรสชาติ, อร่อย|mi rot chat
+Hunger haben||หิว|hio
+Durst haben||หิวน้ำ|hio nam
+das Frühstück||อาหารเช้า|ahan chao
+frühstücken||กินอาหารเช้า|kin ahan chao
+das Mittagessen||อาหารกลางวัน|ahan klang wan
+das Abendessen||อาหารเย็น|ahan yen
+die Suppe|die Suppen|ซุป|sup
+Guten Appetit!||ทานให้อร่อย|than hai aroi
+die Lebensmittel||ของกิน, อาหาร|khong kin
+das Brot|die Brote|ขนมปัง|khanom pang
+das Brötchen|die Brötchen|ขนมปังก้อนเล็ก|khanom pang kon lek
+die Butter||เนย|noei
+die Milch||นม|nom
+der Käse||เนยแข็ง, ชีส|noei khaeng
+das Ei|die Eier|ไข่|khai
+der Fisch|die Fische|ปลา|pla
+das Fleisch||เนื้อสัตว์|nuea sat
+das Hähnchen||ไก่ (อาหาร)|kai
+der Schinken||แฮม|haem
+das Gemüse||ผัก|phak
+die Tomate|die Tomaten|มะเขือเทศ|makhuea thet
+die Kartoffel|die Kartoffeln|มันฝรั่ง|man farang
+die Pommes||เฟรนช์ฟรายส์|fren frai
+der Salat|die Salate|สลัด, ผักสด|salat
+das Öl||น้ำมัน|nam man
+die Nudeln||เส้น, พาสต้า|sen, phasata
+der Kuchen|die Kuchen|เค้ก|khek
+das Eis||ไอศกรีม, น้ำแข็ง|aitsakrim
+das Obst||ผลไม้|phon la mai
+die Orange|die Orangen|ส้ม|som
+der Apfel|die Äpfel|แอปเปิล|aeppoen
+die Banane|die Bananen|กล้วย|kluai
+die Birne|die Birnen|ลูกแพร์|luk phae
+die Zitrone|die Zitronen|มะนาวเหลือง|manao lueang
+der Reis||ข้าว|khao
+das Salz||เกลือ|kluea
+das Getränk|die Getränke|เครื่องดื่ม|khrueang duem
+das Wasser||น้ำ|nam
+der Kaffee||กาแฟ|kafae
+der Tee||ชา|cha
+der Saft|die Säfte|น้ำผลไม้|nam phon la mai
+der Wein|die Weine|ไวน์|wai
+das Bier|die Biere|เบียร์|bia
+mögen||ชอบ|chop
+das Restaurant|die Restaurants|ร้านอาหาร|ran ahan
+das Café|die Cafés|ร้านกาแฟ|ran kafae
+die Speisekarte|die Speisekarten|เมนู|menu
+bestellen||สั่ง|sang
+die Rechnung|die Rechnungen|บิล, ใบเสร็จ|bin
+`],
+["10","Einkaufen & Preise","การซื้อของ",`
+kaufen||ซื้อ|sue
+einkaufen||ซื้อของ|sue khong
+verkaufen||ขาย|khai
+der Verkäufer|die Verkäufer|พนักงานขาย|phanak ngan khai
+die Verkäuferin|die Verkäuferinnen|พนักงานขายหญิง|phanak ngan khai ying
+der Kunde|die Kunden|ลูกค้า|luk kha
+das Geschäft|die Geschäfte|ร้าน|ran
+der Supermarkt|die Supermärkte|ซูเปอร์มาร์เก็ต|supoe maket
+der Laden|die Läden|ร้านค้า|ran kha
+das Kaufhaus|die Kaufhäuser|ห้างสรรพสินค้า|hang sapphasinkha
+die Bäckerei|die Bäckereien|ร้านขนมปัง|ran khanom pang
+der Kiosk|die Kioske|ร้านขายของเล็ก ๆ|ran khai khong lek lek
+geöffnet||เปิด|poet
+geschlossen||ปิด|pit
+helfen||ช่วย|chuai
+bekommen||ได้รับ|dai rap
+brauchen||ต้องการ|tong kan
+nehmen||เอา, หยิบ|ao
+es gibt||มี|mi
+das Gewicht||น้ำหนัก|nam nak
+das Kilo||กิโลกรัม|kilo kram
+das Pfund||ปอนด์ (500 กรัม)|pon
+das Gramm||กรัม|kram
+kosten||มีราคา|mi rakha
+bezahlen||จ่ายเงิน|chai ngoen
+Wie viel kostet das?||อันนี้ราคาเท่าไร|an ni rakha thao rai
+der Preis|die Preise|ราคา|rakha
+der Euro||ยูโร|yuro
+das Angebot|die Angebote|สินค้าลดราคา|sinkha lot rakha
+günstig||ราคาดี|rakha di
+billig||ถูก|thuk
+teuer||แพง|phaeng
+die Kasse|die Kassen|เคาน์เตอร์ชำระเงิน|khaotoe chamra ngoen
+das Geld||เงิน|ngoen
+die Bestellung|die Bestellungen|การสั่งซื้อ|kan sang sue
+`],
+["11","Freizeit & Wetter","เวลาว่างและอากาศ",`
+die Freizeit||เวลาว่าง|wela wang
+das Meer||ทะเล|thale
+der See|die Seen|ทะเลสาบ|thale sap
+draußen||ข้างนอก|khang nok
+das Hobby|die Hobbys|งานอดิเรก|ngan adirek
+der Sport||กีฬา|kila
+spielen||เล่น|len
+der Ball|die Bälle|ลูกบอล|luk bon
+Fußball spielen||เล่นฟุตบอล|len futbon
+Karten spielen||เล่นไพ่|len phai
+Gitarre spielen||เล่นกีตาร์|len kita
+die Musik||ดนตรี, เพลง|dontri, phleng
+Musik hören||ฟังเพลง|fang phleng
+wandern||เดินป่า|doen pa
+schwimmen||ว่ายน้ำ|wai nam
+das Schwimmbad|die Schwimmbäder|สระว่ายน้ำ|sa wai nam
+lesen||อ่าน|an
+das Buch|die Bücher|หนังสือ|nangsue
+die Zeitung|die Zeitungen|หนังสือพิมพ์|nangsuephim
+fernsehen||ดูโทรทัศน์|du thorathat
+tanzen||เต้นรำ|ten ram
+das Fest|die Feste|งานเลี้ยง, เทศกาล|ngan liang
+feiern||ฉลอง|chalong
+das Geschenk|die Geschenke|ของขวัญ|khong khwan
+der Computer|die Computer|คอมพิวเตอร์|khom phiu toe
+das Internet||อินเทอร์เน็ต|inthoenet
+anklicken||คลิก|khlik
+das Kino|die Kinos|โรงภาพยนตร์|rong phapphayon
+der Film|die Filme|ภาพยนตร์, หนัง|nang
+Rad fahren||ขี่จักรยาน|khi chakkrayan
+spazieren gehen||เดินเล่น|doen len
+die Disco|die Discos|ดิสโก้|disko
+das Museum|die Museen|พิพิธภัณฑ์|phiphitthaphan
+der Verein|die Vereine|สโมสร, ชมรม|samoson
+sich anmelden||ลงทะเบียน, สมัคร|long thabian
+die Anmeldung|die Anmeldungen|การลงทะเบียน|kan long thabian
+gefallen||ถูกใจ|thuk chai
+schön||สวย, ดี|suai
+interessant||น่าสนใจ|na son chai
+langweilig||น่าเบื่อ|na buea
+schlecht||แย่, ไม่ดี|yae
+die Eintrittskarte|die Eintrittskarten|บัตรเข้าชม|bat khao chom
+sich treffen||พบกัน, เจอกัน|phop kan
+einladen||เชิญ, ชวน|choen
+die Einladung|die Einladungen|คำเชิญ|kham choen
+das Wetter||อากาศ|akat
+die Sonne||พระอาทิตย์|phra athit
+scheinen||ส่องแสง|song saeng
+regnen||ฝนตก|fon tok
+der Regen||ฝน|fon
+der Wind||ลม|lom
+`],
+["12","Post & Bank","ไปรษณีย์และธนาคาร",`
+die Post||ไปรษณีย์|praisani
+der Brief|die Briefe|จดหมาย|chotmai
+die Postkarte|die Postkarten|โปสการ์ด|postakat
+schicken||ส่ง|song
+abholen||ไปรับ|pai rap
+die Briefmarke|die Briefmarken|แสตมป์|sataem
+der Absender||ผู้ส่ง|phu song
+der Empfänger||ผู้รับ|phu rap
+das Handy|die Handys|โทรศัพท์มือถือ|thorasap mue thue
+das Fax||แฟกซ์|faek
+die Telefonnummer|die Telefonnummern|เบอร์โทรศัพท์|boe thorasap
+das Telefonbuch|die Telefonbücher|สมุดโทรศัพท์|samut thorasap
+der Anruf|die Anrufe|การโทร|kan thro
+der Anrufbeantworter||เครื่องตอบรับอัตโนมัติ|khrueang top rap
+sprechen||พูด|phut
+besetzt||สายไม่ว่าง|sai mai wang
+die Bank|die Banken|ธนาคาร|thanakhan
+der Schalter|die Schalter|เคาน์เตอร์|khaotoe
+bar zahlen||จ่ายเงินสด|chai ngoen sot
+die Kreditkarte|die Kreditkarten|บัตรเครดิต|bat khredit
+das Konto|die Konten|บัญชี|banchi
+überweisen||โอนเงิน|on ngoen
+die Überweisung|die Überweisungen|การโอนเงิน|kan on ngoen
+der Geldautomat|die Geldautomaten|ตู้เอทีเอ็ม|tu e thi em
+gültig||ใช้ได้, ยังไม่หมดอายุ|chai dai
+`],
+["13","Beim Arzt","ที่หมอ",`
+das Auge|die Augen|ตา|ta
+die Hand|die Hände|มือ|mue
+der Arm|die Arme|แขน|khaen
+das Bein|die Beine|ขา|kha
+der Kopf|die Köpfe|หัว, ศีรษะ|hua
+der Fuß|die Füße|เท้า|thao
+der Mund||ปาก|pak
+der Zahn|die Zähne|ฟัน|fan
+die Nase||จมูก|chamuk
+das Ohr|die Ohren|หู|hu
+das Haar|die Haare|ผม|phom
+der Bauch||ท้อง|thong
+weh tun||เจ็บ, ปวด|chep, puat
+Es geht mir gut.||ฉันสบายดี|chan sabai di
+Es geht mir schlecht.||ฉันไม่ค่อยสบาย|chan mai khoi sabai
+schlafen||นอนหลับ|non lap
+ins Bett gehen||เข้านอน|khao non
+krank||ป่วย|puai
+das Fieber||ไข้|khai
+der Arzt|die Ärzte|หมอ, แพทย์|mo
+die Ärztin|die Ärztinnen|หมอผู้หญิง|mo phu ying
+der Zahnarzt|die Zahnärzte|หมอฟัน|mo fan
+der Termin|die Termine|นัดหมาย|nat mai
+die Apotheke|die Apotheken|ร้านขายยา|ran khai ya
+das Medikament|die Medikamente|ยา|ya
+die Praxis||คลินิก|khlinik
+`],
+["14","Kleidung & Farben","เสื้อผ้าและสี",`
+die Kleidung||เสื้อผ้า|suea pha
+sich anziehen||ใส่เสื้อผ้า|sai suea pha
+sich ausziehen||ถอดเสื้อผ้า|thot suea pha
+der Pullover|die Pullover|เสื้อไหมพรม|suea mai phrom
+der Rock|die Röcke|กระโปรง|kra prong
+die Hose|die Hosen|กางเกง|kang keng
+das Hemd|die Hemden|เสื้อเชิ้ต|suea choet
+der Schuh|die Schuhe|รองเท้า|rong thao
+die Jacke|die Jacken|เสื้อแจ็กเก็ต|suea chaekket
+der Mantel|die Mäntel|เสื้อโค้ท|suea khot
+die Jeans||กางเกงยีนส์|kang keng yin
+die Größe|die Größen|ขนาด, ไซส์|khanat, sai
+die Farbe|die Farben|สี|si
+schwarz||สีดำ|si dam
+weiß||สีขาว|si khao
+grau||สีเทา|si thao
+rot||สีแดง|si daeng
+blau||สีน้ำเงิน|si nam ngoen
+gelb||สีเหลือง|si lueang
+grün||สีเขียว|si khiao
+braun||สีน้ำตาล|si nam tan
+`],
+["15","Schule, Arbeit, Beruf","โรงเรียนและงาน",`
+die Schule|die Schulen|โรงเรียน|rong rian
+die Klasse|die Klassen|ชั้นเรียน|chan rian
+der Lehrer|die Lehrer|ครู|khru
+die Lehrerin|die Lehrerinnen|ครูผู้หญิง|khru phu ying
+der Schüler|die Schüler|นักเรียน|nak rian
+der Unterricht||การเรียนการสอน|kan rian kan son
+der Kurs|die Kurse|คอร์ส, หลักสูตร|khot
+lernen||เรียน|rian
+hören||ฟัง|fang
+schreiben||เขียน|khian
+verstehen||เข้าใจ|khao chai
+bedeuten||หมายความว่า|mai khwam wa
+wiederholen||พูดซ้ำ, ทำซ้ำ|phut sam
+der Buchstabe|die Buchstaben|ตัวอักษร|tua akson
+das Wort|die Wörter|คำ|kham
+der Satz|die Sätze|ประโยค|prayok
+die Pause|die Pausen|ช่วงพัก|chuang phak
+die Hausaufgabe|die Hausaufgaben|การบ้าน|kan ban
+die Prüfung|die Prüfungen|การสอบ|kan sop
+die Lösung|die Lösungen|คำตอบ, เฉลย|kham top
+der Fehler|die Fehler|ข้อผิดพลาด|kho phit phlat
+die Arbeit||งาน|ngan
+der Beruf|die Berufe|อาชีพ|achip
+der Job|die Jobs|งาน|ngan
+arbeiten||ทำงาน|tham ngan
+der Chef|die Chefs|หัวหน้า, เจ้านาย|hua na
+die Kollegin|die Kolleginnen|เพื่อนร่วมงานหญิง|phuean ruam ngan
+der Kollege|die Kollegen|เพื่อนร่วมงาน|phuean ruam ngan
+die Firma|die Firmen|บริษัท|borisat
+das Büro|die Büros|สำนักงาน, ออฟฟิศ|samnak ngan
+arbeitslos||ว่างงาน|wang ngan
+der Arbeiter|die Arbeiter|คนงาน|khon ngan
+das Praktikum||การฝึกงาน|kan fuek ngan
+die Ausbildung||การศึกษาวิชาชีพ|kan suksa wichachip
+selbstständig||ทำงานอิสระ|tham ngan itsara
+die Stelle|die Stellen|ตำแหน่งงาน|tamnaeng ngan
+Geld verdienen||หาเงิน|ha ngoen
+schwer||ยาก, หนัก|yak, nak
+leicht||ง่าย, เบา|ngai, bao
+der Arbeitsplatz|die Arbeitsplätze|ที่ทำงาน|thi tham ngan
+der Drucker|die Drucker|เครื่องพิมพ์|khrueang phim
+der Bleistift|die Bleistifte|ดินสอ|din so
+der Kugelschreiber|die Kugelschreiber|ปากกาลูกลื่น|pakka luk luen
+das Papier||กระดาษ|kradat
+der Schreibtisch|die Schreibtische|โต๊ะทำงาน|to tham ngan
+`]
+];
+
+/* ---- Wortliste aufbauen ---- */
+const TOPICS = RAW.map(([num,name,thName,body])=>{
+  const words = body.trim().split("\n").map(l=>{
+    const [de,pl,th,rom] = l.split("|");
+    return {de:de.trim(), pl:(pl||"").trim(), th:(th||"").trim(), rom:(rom||"").trim(), t:num};
+  });
+  return {id:num, name, thName, words};
+});
+const ALL = TOPICS.flatMap(t=>t.words);
+const BY_ID = {}; ALL.forEach(w=>BY_ID[w.de]=w);
+
+/* =======================================================================
+   2. SPEICHER
+   ======================================================================= */
+const KEY = "dtA1_v1";
+let storeMode = "memory";
+const mem = {};
+const store = {
+  async get(){
+    if(window.storage){
+      try{ const r = await window.storage.get(KEY); storeMode="cloud"; return r && r.value ? r.value : null; }
+      catch(e){ storeMode="cloud"; return null; }
+    }
+    return mem[KEY] || null;
+  },
+  async set(v){
+    if(window.storage){
+      try{ await window.storage.set(KEY, v); storeMode="cloud"; return; }catch(e){}
+    }
+    mem[KEY]=v;
+  }
+};
+
+const DEF = {v:1, dir:"de", rom:true, tts:true, len:12, goal:20,
+  streak:0, lastDay:null, xp:0, today:null, todayN:0, topics:[], words:{}};
+let S = JSON.parse(JSON.stringify(DEF));
+
+let saveT=null;
+function save(){ clearTimeout(saveT); saveT=setTimeout(()=>store.set(JSON.stringify(S)), 350); }
+async function load(){
+  const raw = await store.get();
+  if(raw){ try{ S = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(raw)); }catch(e){} }
+  if(!S.topics || !S.topics.length) S.topics = TOPICS.map(t=>t.id);
+  rollDay();
+}
+function dayStr(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function today(){ return dayStr(new Date()); }
+function yesterday(){ return dayStr(new Date(Date.now()-864e5)); }
+function rollDay(){
+  const t = today();
+  if(S.today !== t){ S.today = t; S.todayN = 0; }
+  if(S.lastDay && S.lastDay !== t && S.lastDay !== yesterday()) S.streak = 0;
+}
+
+/* =======================================================================
+   3. LERNALGORITHMUS (Leitner, 5 Fächer)
+   ======================================================================= */
+const IVL = [0, 1, 2, 4, 9, 21];   // Tage pro Fach
+function rec(de){ return S.words[de] || (S.words[de]={box:0, due:0, ok:0, no:0}); }
+function isDue(de){ const r=S.words[de]; return r && r.box>0 && r.due<=Date.now(); }
+function isNew(de){ return !S.words[de]; }
+function known(de){ const r=S.words[de]; return r && r.box>=3; }
+function grade(de, ok){
+  const r = rec(de);
+  if(ok){ r.box = Math.min(5, r.box+1); r.ok++; }
+  else  { r.box = Math.max(1, r.box-1); r.no++; }
+  r.due = Date.now() + IVL[r.box]*864e5;
+  rollDay();
+  S.todayN++;
+  S.xp += ok?10:3;
+  if(S.lastDay !== S.today){
+    S.streak = (S.lastDay === yesterday()) ? S.streak+1 : 1;
+    S.lastDay = S.today;
+  }
+  save();
+}
+function pool(){
+  const set = new Set(S.topics);
+  const p = ALL.filter(w=>set.has(w.t));
+  return p.length ? p : ALL;
+}
+function pickQueue(n){
+  const p = pool();
+  const due = p.filter(w=>isDue(w.de));
+  const fresh = p.filter(w=>isNew(w.de));
+  const rest = p.filter(w=>!isDue(w.de) && !isNew(w.de)).sort((a,b)=>(S.words[a.de].box-S.words[b.de].box));
+  shuffle(due); shuffle(fresh);
+  const q=[];
+  for(const w of due){ if(q.length<n) q.push(w); }
+  for(const w of fresh){ if(q.length<n) q.push(w); }
+  for(const w of rest){ if(q.length<n) q.push(w); }
+  return shuffle(q);
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0; [a[i],a[j]]=[a[j],a[i]];} return a; }
+function distractors(w,n,dir){
+  const p = pool().length>8 ? pool() : ALL;
+  const key = x => dir==="de" ? x.th : x.de;
+  const seen = new Set([key(w)]);
+  const out = [];
+  for(const x of shuffle(p.slice())){
+    if(x.de===w.de || seen.has(key(x))) continue;
+    seen.add(key(x)); out.push(x);
+    if(out.length===n) break;
+  }
+  return out;
+}
+
+/* =======================================================================
+   4. HELFER
+   ======================================================================= */
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+function esc(s){ return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function art(de){ const m=/^(der|die|das)\s/.exec(de); return m?m[1]:null; }
+function bare(de){ return de.replace(/^(der|die|das)\s+/,""); }
+function deHTML(de){
+  const a = art(de);
+  return a ? `<span class="artchip a-${a}">${a}</span>${esc(bare(de))}` : esc(de);
+}
+function norm(s){
+  return (s||"").toLowerCase().trim()
+    .replace(/[.,!?;:„“"'()\-]/g,"")
+    .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+    .replace(/\s+/g," ");
+}
+function checkType(input, word){
+  const i = norm(input);
+  if(!i) return "no";
+  const full = norm(word.de), nude = norm(bare(word.de));
+  if(i===full) return "ok";
+  if(i===nude) return art(word.de) ? "art" : "ok";
+  // falscher Artikel?
+  if(/^(der|die|das) /.test(i) && norm(i.replace(/^(der|die|das) /,""))===nude) return "wrongart";
+  return "no";
+}
+function speak(text, lang){
+  if(!S.tts || !window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[,/]/g," , "));
+    u.lang = lang; u.rate = lang.startsWith("de") ? 0.85 : 0.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function show(id){
+  $$(".screen").forEach(s=>s.classList.remove("on"));
+  $("#s-"+id).classList.add("on");
+  window.scrollTo(0,0);
+}
+
+/* =======================================================================
+   5. HOME
+   ======================================================================= */
+function renderHome(){
+  rollDay();
+  const p = pool();
+  $("#h-streak").textContent = S.streak;
+  $("#h-known").textContent = p.filter(w=>known(w.de)).length;
+  $("#h-due").textContent = p.filter(w=>isDue(w.de)).length;
+  const pct = Math.min(100, Math.round(S.todayN/S.goal*100));
+  $("#h-ring").style.setProperty("--p", pct);
+  $("#h-ringtxt").textContent = S.todayN+"/"+S.goal;
+  $("#h-goaltxt").textContent = S.todayN>=S.goal
+    ? "ครบแล้ว รักษาสถิติต่อเนื่องไว้ได้" : "เหลืออีก "+(S.goal-S.todayN)+" ข้อวันนี้";
+  const n = S.topics.length;
+  $("#h-topicinfo").textContent = n===TOPICS.length
+    ? "ครบทั้ง "+TOPICS.length+" หมวด · "+p.length+" คำ"
+    : "เลือก "+n+" จาก "+TOPICS.length+" หมวด · "+p.length+" คำ";
+  save();
+}
+
+/* =======================================================================
+   6. WORTFELDER
+   ======================================================================= */
+function renderTopics(){
+  const box = $("#t-list"); box.innerHTML="";
+  TOPICS.forEach(t=>{
+    const k = t.words.filter(w=>known(w.de)).length;
+    const pct = Math.round(k/t.words.length*100);
+    const on = S.topics.includes(t.id);
+    const b = document.createElement("button");
+    b.className = "topic"+(on?" sel":"");
+    b.innerHTML = `<span class="num">${t.id}</span>
+      <div class="tt"><b class="th">${esc(t.thName)}</b><span>${esc(t.name)} · ${t.words.length} คำ · ${pct}%</span>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+      <span class="check">✓</span>`;
+    b.onclick = ()=>{
+      if(S.topics.includes(t.id)){ if(S.topics.length>1) S.topics = S.topics.filter(x=>x!==t.id); }
+      else S.topics.push(t.id);
+      save(); renderTopics();
+    };
+    box.appendChild(b);
+  });
+  $("#t-count").textContent = "เลือกไว้ "+S.topics.length+" หมวด · "+pool().length+" คำ";
+}
+
+/* =======================================================================
+   7. SESSION
+   ======================================================================= */
+let Q = null;
+function startSession(mode){
+  const n = mode==="pairs" ? 10 : S.len;
+  const q = pickQueue(n);
+  if(!q.length){ alert("ยังไม่ได้เลือกหมวดคำศัพท์"); return; }
+  Q = {mode, queue:q, i:0, ok:0, total:q.length, wrong:[], answered:0, xp0:S.xp};
+  show("session");
+  nextCard();
+}
+function dirFor(){
+  if(S.dir==="mix") return Math.random()<0.5 ? "de" : "th";
+  return S.dir;
+}
+function tickShow(html){ const t=$("#q-tick"); t.style.display="block"; $("#q-tickin").innerHTML=html; }
+function tickHide(){ $("#q-tick").style.display="none"; $("#q-tickin").innerHTML=""; }
+function progress(){
+  $("#q-bar").style.width = Math.round(Q.i/Q.total*100)+"%";
+  $("#q-count").textContent = Math.min(Q.i+1,Q.total)+"/"+Q.total;
+}
+function nextCard(){
+  tickHide();
+  if(Q.i >= Q.queue.length){ finish(); return; }
+  progress();
+  const w = Q.queue[Q.i];
+  let m = Q.mode;
+  if(m==="exam") m = ["mc","type","listen","flash"][(Math.random()*4)|0];
+  if(m==="pairs"){ renderPairs(); return; }
+  if(m==="mc") renderMC(w, dirFor());
+  else if(m==="type") renderType(w);
+  else if(m==="listen") renderListen(w);
+  else renderFlash(w, dirFor());
+}
+function advance(){ Q.i++; nextCard(); }
+function answered(w, ok, note){
+  grade(w.de, ok);
+  Q.answered++;
+  if(ok) Q.ok++; else if(!Q.wrong.find(x=>x.de===w.de)) Q.wrong.push(w);
+  const rom = S.rom && w.rom ? " · "+esc(w.rom) : "";
+  tickShow(`<div class="fb ${ok?"ok":"no"}"><b class="th">${ok?"ถูกต้อง":"ยังไม่ถูก"}</b>
+    <span>${deHTML(w.de)} <span class="th">${esc(w.th)}</span>${rom}${note?" · "+note:""}</span></div>
+    <button class="next th" id="q-next">ต่อไป</button>`);
+  $("#q-next").onclick = advance;
+}
+function boxesHTML(de){
+  const b = (S.words[de]||{box:0}).box;
+  return `<div class="boxes">${[1,2,3,4,5].map(i=>`<i class="${i<=b?"f":""}"></i>`).join("")}</div>`;
+}
+
+/* --- Multiple Choice --- */
+function renderMC(w, dir){
+  const opts = shuffle([w, ...distractors(w,3,dir)]);
+  const q = dir==="de" ? deHTML(w.de) : `<span class="th">${esc(w.th)}</span>`;
+  const sub = dir==="de" ? (w.pl?esc(w.pl):"") : (S.rom&&w.rom?esc(w.rom):"");
+  $("#q-stage").innerHTML = `
+    <div class="prompt">
+      <div class="lab eyebrow th">${dir==="de"?"คำนี้แปลว่าอะไร":"คำนี้ภาษาเยอรมันว่าอย่างไร"}</div>
+      <div class="word ${dir==="th"?"th":""}">${q}</div>
+      ${sub?`<div class="sub">${sub}</div>`:""}
+      ${boxesHTML(w.de)}
+    </div>
+    <div class="opts">${opts.map((o,i)=>`
+      <button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span>
+      <span class="${dir==="de"?"th":""}">${dir==="de"?esc(o.th):deHTML(o.de)}</span></button>`).join("")}</div>`;
+  if(dir==="de") speak(w.de,"de-DE");
+  $$("#q-stage .opt").forEach(btn=>{
+    btn.onclick = ()=>{
+      const o = opts[+btn.dataset.i];
+      const ok = o.de===w.de;
+      $$("#q-stage .opt").forEach((b,i)=>{
+        if(opts[i].de===w.de) b.classList.add("right");
+        else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim");
+        b.onclick=null;
+      });
+      speak(w.de,"de-DE");
+      answered(w, ok);
+    };
+  });
+}
+
+/* --- Tippen (Antwort immer Deutsch) --- */
+function renderType(w){
+  $("#q-stage").innerHTML = `
+    <div class="prompt">
+      <div class="lab eyebrow th">เขียนเป็นภาษาเยอรมันอย่างไร</div>
+      <div class="word th">${esc(w.th)}</div>
+      ${S.rom&&w.rom?`<div class="sub">${esc(w.rom)}</div>`:""}
+      ${boxesHTML(w.de)}
+    </div>
+    <div class="answerbox">
+      <input id="q-in" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="der / die / das …">
+      <button id="q-go">OK</button>
+    </div>
+    <div class="hintflip th">ใส่ der / die / das ด้วยจะดีที่สุด</div>`;
+  const inp = $("#q-in");
+  setTimeout(()=>inp.focus(),80);
+  const go = ()=>{
+    const r = checkType(inp.value, w);
+    inp.blur();
+    const ok = r==="ok" || r==="art";
+    let note = "";
+    if(r==="art") note = "ขาดคำนำหน้านาม";
+    if(r==="wrongart") note = "คำนำหน้านามผิด";
+    speak(w.de,"de-DE");
+    answered(w, ok, note);
+  };
+  $("#q-go").onclick = go;
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
+}
+
+/* --- Hören --- */
+function renderListen(w){
+  const opts = shuffle([w, ...distractors(w,3,"de")]);
+  $("#q-stage").innerHTML = `
+    <div class="prompt">
+      <div class="lab eyebrow th">ฟังแล้วเลือกความหมาย</div>
+      <div class="word" style="font-size:52px" id="q-spk">🔊</div>
+      <div class="sub th">แตะเพื่อฟังอีกครั้ง</div>
+      ${boxesHTML(w.de)}
+    </div>
+    <div class="opts">${opts.map((o,i)=>`
+      <button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span>
+      <span class="th">${esc(o.th)}</span></button>`).join("")}</div>`;
+  const say = ()=>speak(w.de,"de-DE");
+  say();
+  $("#q-spk").onclick = say;
+  $$("#q-stage .opt").forEach(btn=>{
+    btn.onclick = ()=>{
+      const ok = opts[+btn.dataset.i].de===w.de;
+      $$("#q-stage .opt").forEach((b,i)=>{
+        if(opts[i].de===w.de) b.classList.add("right");
+        else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim");
+        b.onclick=null;
+      });
+      answered(w, ok);
+    };
+  });
+}
+
+/* --- Karteikarte --- */
+function renderFlash(w, dir){
+  const front = dir==="de"
+    ? `<div class="big">${deHTML(w.de)}</div>${w.pl?`<div class="plural th">พหูพจน์: ${esc(w.pl)}</div>`:""}`
+    : `<div class="big th">${esc(w.th)}</div>${S.rom&&w.rom?`<div class="rom">${esc(w.rom)}</div>`:""}`;
+  const back = dir==="de"
+    ? `<div class="big th">${esc(w.th)}</div>${S.rom&&w.rom?`<div class="rom">${esc(w.rom)}</div>`:""}`
+    : `<div class="big">${deHTML(w.de)}</div>${w.pl?`<div class="plural th">พหูพจน์: ${esc(w.pl)}</div>`:""}`;
+  $("#q-stage").innerHTML = `
+    <div class="flipwrap"><div class="flip" id="q-flip">
+      <div class="face"><div class="eyebrow th">${dir==="de"?"เยอรมัน":"ไทย"}</div>${front}${boxesHTML(w.de)}</div>
+      <div class="face back"><div class="eyebrow th">${dir==="de"?"ไทย":"เยอรมัน"}</div>${back}
+        <button class="spk" id="q-say" style="margin-top:8px">🔊</button></div>
+    </div></div>
+    <div class="hintflip th" id="q-hint">แตะบัตรเพื่อพลิกดูคำแปล</div>
+    <div class="twobtn" id="q-rate" style="display:none">
+      <button class="again th">ยังไม่ได้</button><button class="got th">จำได้</button>
+    </div>`;
+  const flip = $("#q-flip");
+  let done=false;
+  const turn = ()=>{
+    if(done) return; done=true;
+    flip.classList.add("on");
+    $("#q-hint").style.display="none";
+    $("#q-rate").style.display="flex";
+    speak(w.de,"de-DE");
+  };
+  flip.onclick = turn;
+  setTimeout(()=>{ const s=$("#q-say"); if(s) s.onclick=e=>{e.stopPropagation(); speak(w.de,"de-DE");}; },0);
+  setTimeout(()=>{
+    const r=$("#q-rate"); if(!r) return;
+    r.children[0].onclick=()=>{ grade(w.de,false); if(!Q.wrong.find(x=>x.de===w.de))Q.wrong.push(w); Q.answered++; advance(); };
+    r.children[1].onclick=()=>{ grade(w.de,true); Q.ok++; Q.answered++; advance(); };
+  },0);
+}
+
+/* --- Paare --- */
+function renderPairs(){
+  const set = Q.queue.slice(0,5);
+  if(set.length<2){ finish(); return; }
+  const left = shuffle(set.slice());
+  const right = shuffle(set.slice());
+  $("#q-count").textContent = "5 คู่";
+  $("#q-bar").style.width = "0%";
+  $("#q-stage").innerHTML = `
+    <div class="eyebrow th" style="text-align:center;margin-bottom:6px">แตะคำที่เข้าคู่กัน</div>
+    <div class="pairs">
+      <div id="p-l">${left.map((w,i)=>`<div class="pill" data-de="${esc(w.de)}" style="margin-bottom:8px">${deHTML(w.de)}</div>`).join("")}</div>
+      <div id="p-r">${right.map(w=>`<div class="pill th" data-de="${esc(w.de)}" style="margin-bottom:8px">${esc(w.th)}</div>`).join("")}</div>
+    </div>`;
+  let pickL=null, pickR=null, left_ = set.length, mistakes=0;
+  const cells = $$("#q-stage .pill");
+  cells.forEach(c=>{
+    c.onclick = ()=>{
+      const side = c.parentElement.id==="p-l" ? "L":"R";
+      if(side==="L"){ if(pickL) pickL.classList.remove("pick"); pickL=c; }
+      else { if(pickR) pickR.classList.remove("pick"); pickR=c; }
+      c.classList.add("pick");
+      if(pickL && pickR){
+        const a=pickL, b=pickR; pickL=pickR=null;
+        if(a.dataset.de===b.dataset.de){
+          const w = BY_ID[a.dataset.de];
+          speak(w.de,"de-DE"); grade(w.de,true); Q.ok++; Q.answered++;
+          a.classList.add("gone"); b.classList.add("gone");
+          a.classList.remove("pick"); b.classList.remove("pick");
+          left_--; $("#q-bar").style.width = Math.round((set.length-left_)/set.length*100)+"%";
+          if(left_===0){ Q.total=set.length; setTimeout(finish,420); }
+        } else {
+          mistakes++;
+          const wA = BY_ID[a.dataset.de];
+          grade(wA.de,false); Q.answered++;
+          if(!Q.wrong.find(x=>x.de===wA.de)) Q.wrong.push(wA);
+          a.classList.add("bad"); b.classList.add("bad");
+          setTimeout(()=>{ a.classList.remove("bad","pick"); b.classList.remove("bad","pick"); },420);
+        }
+      }
+    };
+  });
+}
+
+/* --- Ergebnis --- */
+function finish(){
+  const total = Math.max(1, Q.answered);
+  const pct = Math.round(Q.ok/total*100);
+  $("#r-pct").textContent = pct+"%";
+  $("#r-sub").textContent = "ถูก "+Q.ok+" จาก "+total+" ข้อ";
+  $("#r-xp").textContent = "+"+(S.xp-Q.xp0)+" XP · ต่อเนื่อง "+S.streak+" วัน · วันนี้ "+S.todayN+"/"+S.goal;
+  const list = $("#r-list"); list.innerHTML="";
+  $("#r-head").style.display = Q.wrong.length ? "flex":"none";
+  Q.wrong.forEach(w=>{
+    const d=document.createElement("div");
+    d.className="rowitem";
+    d.innerHTML=`<div class="l"><b>${deHTML(w.de)}</b><span class="th">${esc(w.th)}${S.rom&&w.rom?" · "+esc(w.rom):""}</span></div>
+      <button class="spk">🔊</button>`;
+    d.querySelector(".spk").onclick=()=>speak(w.de,"de-DE");
+    list.appendChild(d);
+  });
+  save(); show("result");
+}
+
+/* =======================================================================
+   8. VOKABELLISTE
+   ======================================================================= */
+function renderList(filter){
+  const f = norm(filter||"");
+  const body = $("#l-body"); body.innerHTML="";
+  let n=0;
+  TOPICS.forEach(t=>{
+    const ws = t.words.filter(w=> !f || norm(w.de).includes(f) || w.th.includes(filter.trim()) || norm(w.rom).includes(f));
+    if(!ws.length) return;
+    n+=ws.length;
+    const h=document.createElement("h2"); h.className="sec th"; h.textContent=t.id+" · "+t.thName+" · "+t.name; body.appendChild(h);
+    ws.forEach(w=>{
+      const d=document.createElement("div"); d.className="rowitem";
+      const b=(S.words[w.de]||{box:0}).box;
+      d.innerHTML=`<div class="l"><b>${deHTML(w.de)}${w.pl?` <span style="color:var(--fog);font-weight:400;font-size:13px">· ${esc(w.pl)}</span>`:""}</b>
+        <span class="th">${esc(w.th)}${S.rom&&w.rom?" · "+esc(w.rom):""}</span>
+        <div class="boxes" style="margin-top:6px;justify-content:flex-start">${[1,2,3,4,5].map(i=>`<i class="${i<=b?"f":""}"></i>`).join("")}</div></div>
+        <button class="spk">🔊</button>`;
+      d.querySelector(".spk").onclick=()=>speak(w.de,"de-DE");
+      body.appendChild(d);
+    });
+  });
+  if(!n) body.innerHTML=`<div class="empty th">ไม่พบคำที่ค้นหา</div>`;
+  $("#l-count").textContent = n+" คำ";
+}
+
+/* =======================================================================
+   9. EINSTELLUNGEN
+   ======================================================================= */
+function renderSettings(){
+  $$("#set-dir button").forEach(b=>b.classList.toggle("on", b.dataset.v===S.dir));
+  $$("#set-len button").forEach(b=>b.classList.toggle("on", +b.dataset.v===S.len));
+  $$("#set-goal button").forEach(b=>b.classList.toggle("on", +b.dataset.v===S.goal));
+  $("#set-rom").classList.toggle("on", !!S.rom);
+  $("#set-tts").classList.toggle("on", !!S.tts);
+  $("#set-data").value = JSON.stringify(S);
+  $("#set-store").textContent = storeMode==="cloud"
+    ? "ระบบบันทึกอัตโนมัติ เปิดครั้งหน้าจะพบความคืบหน้าเดิม"
+    : "หน้าต่างนี้เก็บข้อมูลไว้ชั่วคราวเท่านั้น กรุณากดคัดลอกเพื่อสำรองไว้ก่อนปิด";
+}
+
+/* =======================================================================
+   10. EVENTS
+   ======================================================================= */
+$("#btn-continue").onclick = ()=>startSession("exam");
+$$(".mode").forEach(b=>b.onclick=()=>startSession(b.dataset.mode));
+$("#btn-topics").onclick = ()=>{ renderTopics(); show("topics"); };
+$("#btn-list").onclick = ()=>{ renderList(""); $("#l-search").value=""; show("list"); };
+$("#btn-settings").onclick = ()=>{ renderSettings(); show("settings"); };
+$("#t-done").onclick = ()=>{ renderHome(); show("home"); };
+$("#t-all").onclick = ()=>{ S.topics = S.topics.length===TOPICS.length ? [TOPICS[0].id] : TOPICS.map(t=>t.id); save(); renderTopics(); };
+$("#q-quit").onclick = ()=>{ if(Q && Q.answered) finish(); else { renderHome(); show("home"); } };
+$("#r-again").onclick = ()=>startSession(Q?Q.mode:"exam");
+$$("[data-back]").forEach(b=>b.onclick=()=>{ renderHome(); show("home"); });
+$$("[data-home]").forEach(b=>b.onclick=()=>{ renderHome(); show("home"); });
+$("#l-search").addEventListener("input", e=>renderList(e.target.value));
+
+$$("#set-dir button").forEach(b=>b.onclick=()=>{ S.dir=b.dataset.v; save(); renderSettings(); });
+$$("#set-len button").forEach(b=>b.onclick=()=>{ S.len=+b.dataset.v; save(); renderSettings(); });
+$$("#set-goal button").forEach(b=>b.onclick=()=>{ S.goal=+b.dataset.v; save(); renderSettings(); });
+$("#set-rom").onclick = ()=>{ S.rom=!S.rom; save(); renderSettings(); };
+$("#set-tts").onclick = ()=>{ S.tts=!S.tts; save(); if(S.tts) speak("Guten Tag","de-DE"); renderSettings(); };
+$("#set-copy").onclick = async ()=>{
+  const ta=$("#set-data"); ta.value=JSON.stringify(S);
+  try{ await navigator.clipboard.writeText(ta.value); $("#set-copy").textContent="คัดลอกแล้ว"; }
+  catch(e){ ta.select(); $("#set-copy").textContent="เลือกข้อความแล้ว กดคัดลอก"; }
+  setTimeout(()=>$("#set-copy").textContent="คัดลอก",1600);
+};
+$("#set-paste").onclick = ()=>{
+  try{
+    const o = JSON.parse($("#set-data").value);
+    if(!o || typeof o!=="object") throw 0;
+    S = Object.assign(JSON.parse(JSON.stringify(DEF)), o);
+    save(); renderSettings(); renderHome();
+    $("#set-paste").textContent="นำเข้าแล้ว";
+  }catch(e){ $("#set-paste").textContent="ข้อมูลไม่ถูกต้อง"; }
+  setTimeout(()=>$("#set-paste").textContent="นำเข้า",1800);
+};
+$("#set-reset").onclick = ()=>{
+  if(!confirm("ความคืบหน้าและสถิติวันต่อเนื่องทั้งหมดจะถูกลบ ต้องการดำเนินการต่อหรือไม่")) return;
+  const keep = {dir:S.dir, rom:S.rom, tts:S.tts, len:S.len, goal:S.goal, topics:S.topics};
+  S = Object.assign(JSON.parse(JSON.stringify(DEF)), keep);
+  save(); renderSettings(); renderHome();
+};
+document.addEventListener("gesturestart", e=>e.preventDefault());
+
+/* ---- Start ---- */
+(async ()=>{ await load(); renderHome(); renderSettings(); })();
+</script>
+</body>
+</html>
